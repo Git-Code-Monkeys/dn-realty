@@ -94,7 +94,7 @@ export const plugins: Plugin[] = [
   }),
   payloadCloudPlugin(),
   vercelBlobStorage({
-    enabled: process.env.NODE_ENV === 'production',
+    enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     collections: {
       [Media.slug]: true,
     },

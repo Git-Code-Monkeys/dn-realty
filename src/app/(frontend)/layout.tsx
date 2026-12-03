@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
-import { Inter, Montserrat } from 'next/font/google'
+import { Fraunces, Inter } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -17,15 +16,22 @@ import { draftMode } from 'next/headers'
 import { getServerSideURL } from '@/utilities/getURL'
 import './globals.css'
 
-const montserratFont = Montserrat({
+// Display face. Weights 300 and 400 only; never bolder. Not preloaded (body face only).
+const frauncesFont = Fraunces({
+  weight: ['300', '400'],
   subsets: ['latin'],
-  variable: '--font-montserrat',
+  variable: '--font-fraunces',
+  display: 'swap',
+  preload: false,
 })
 
+// UI and body face. Two weights.
 const interFont = Inter({
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600'],
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+  preload: true,
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,12 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html
-      className={cn(
-        GeistSans.variable,
-        GeistMono.variable,
-        montserratFont.variable,
-        interFont.variable,
-      )}
+      className={cn(GeistMono.variable, frauncesFont.variable, interFont.variable)}
       lang="en"
       suppressHydrationWarning
     >
@@ -66,9 +67,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
+  title: {
+    default: 'DN Realty',
+    template: '%s | DN Realty',
+  },
   openGraph: mergeOpenGraph(),
   twitter: {
     card: 'summary_large_image',
-    creator: '@payloadcms',
   },
 }

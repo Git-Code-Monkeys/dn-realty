@@ -31,9 +31,9 @@ export async function Footer() {
   const shouldShowContactInfo = hasPhone || hasEmail || hasOfficeAddress
 
   return (
-    <footer className="mt-auto border-t border-border bg-black text-white">
+    <footer className="mt-auto border-t border-border bg-primary text-primary-foreground">
       <div className="container pt-12 pb-4">
-        <h2 className="text-2xl font-bold">{title || defaults.title}</h2>
+        <h2 className="font-display text-display-sm">{title || defaults.title}</h2>
       </div>
       <div className="container pb-12 pt-8 grid gap-8 md:grid-cols-4">
         {/* Content */}
@@ -46,7 +46,7 @@ export async function Footer() {
         {/* Quick Links */}
         {navItems && navItems.length > 0 && (
           <div className="space-y-6 mx-auto">
-            <h3 className="text-lg font-semibold">Quick Links</h3>
+            <h3 className="text-label uppercase opacity-70">Quick Links</h3>
             <ul className="space-y-2">
               {navItems?.map((item) => (
                 <li key={item.id}>
@@ -60,12 +60,12 @@ export async function Footer() {
         {/* Contact Information */}
         {shouldShowContactInfo && (
           <div className="space-y-6 ml-auto">
-            <h3 className="text-lg font-semibold">Reach us at:</h3>
-            <div className="space-y-4 text-sm">
+            <h3 className="text-label uppercase opacity-70">Reach us at:</h3>
+            <div className="space-y-4 text-body-sm">
               {/* Email */}
               {email && (
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 mt-0.5 text-white/80" />
+                  <Mail className="w-5 h-5 mt-0.5 text-primary-foreground/80" />
                   <div>
                     <p className="font-semibold">EMAIL</p>
                     <p>
@@ -80,7 +80,7 @@ export async function Footer() {
               {/* Phone Number */}
               {phone && (
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 mt-0.5 text-white/80" />
+                  <Phone className="w-5 h-5 mt-0.5 text-primary-foreground/80" />
                   <div>
                     <p className="font-semibold">PHONE NUMBER</p>
                     <p>
@@ -95,7 +95,7 @@ export async function Footer() {
               {/* Office Address */}
               {officeAddress?.street && officeAddress?.suburb && officeAddress?.state && (
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 mt-0.5 text-white/80" />
+                  <MapPin className="w-5 h-5 mt-0.5 text-primary-foreground/80" />
                   <div>
                     <p className="font-semibold">OFFICE</p>
                     <p>{officeAddress?.street}</p>
@@ -111,7 +111,7 @@ export async function Footer() {
         )}
       </div>
 
-      <div className="border-t border-white/10 mt-8 py-6 text-center text-sm text-gray-400 flex justify-between container">
+      <div className="border-t border-primary-foreground/15 mt-8 py-6 text-center text-body-sm text-primary-foreground/70 flex justify-between container">
         <p>
           Copyright © {new Date().getFullYear()}
           {privacyPolicyUrl && privacyPolicyUrl.trim() !== '' && (

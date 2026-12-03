@@ -22,7 +22,7 @@ export const Logo = (props: Props) => {
       fetchPriority={priority}
       decoding="async"
       className={clsx(
-        'w-full h-16 py-1 rounded-lg bg-transparent dark:brightness-0 dark:invert',
+        'w-full h-16 py-1 bg-transparent dark:brightness-0 dark:invert',
         className,
       )}
       src="/logo.png"

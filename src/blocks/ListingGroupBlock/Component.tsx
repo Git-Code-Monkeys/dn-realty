@@ -2,6 +2,7 @@
 
 import { CMSLink } from '@/components/Link'
 import { ListingCard } from '@/components/ListingCard'
+import { Reveal } from '@/components/Reveal'
 import RichText from '@/components/RichText'
 import type { ListingGroupBlock as ListingGroupBlockProps } from '@/payload-types'
 import { hasText } from '@payloadcms/richtext-lexical/shared'
@@ -20,15 +21,19 @@ export const ListingGroupBlock: React.FC<ListingGroupBlockProps & { id?: string 
           <RichText data={introContent} enableGutter={false} />
         ) : (
           <>
-            <h2 className="text-2xl font-bold">{listingGroup.title}</h2>
+            <h2 className="font-display text-display-md">{listingGroup.title}</h2>
           </>
         )}
         {enableLink && link && <CMSLink {...link} className="my-4" />}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          {listingGroup.listings?.map((listing) => {
+        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+          {listingGroup.listings?.map((listing, index) => {
             if (typeof listing === 'string') return null
 
-            return <ListingCard key={listing.id} listing={listing} variant="featured" />
+            return (
+              <Reveal key={listing.id} index={index}>
+                <ListingCard listing={listing} variant="featured" />
+              </Reveal>
+            )
           })}
         </div>
       </div>

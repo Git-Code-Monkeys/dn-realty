@@ -1,7 +1,7 @@
-import { Card } from '@/components/ui/card'
 import { Listing } from '@/payload-types'
-import Image from 'next/image'
+import { cn } from '@/utilities/ui'
 import { Media } from '../Media'
+import { Monogram } from '../Monogram'
 import { Badge } from '../ui/badge'
 
 interface ListingCardProps {
@@ -21,129 +21,110 @@ interface ListingCardProps {
   >
   variant: 'standard' | 'featured'
 }
+
+const formatPrice = (pricing: ListingCardProps['listing']['pricing']) => {
+  if (!pricing || pricing.isHidden) return null
+  if (pricing.type === 'poa') return 'Price on application'
+
+  const amount = new Intl.NumberFormat('en-AU', {
+    style: 'currency',
+    currency: pricing.currency || 'AUD',
+    maximumFractionDigits: 0,
+  }).format(pricing.amount || 0)
+
+  switch (pricing.period) {
+    case 'week':
+      return `${amount} / week`
+    case 'month':
+      return `${amount} / month`
+    default:
+      return amount
+  }
+}
+
+/**
+ * One cue per element: the photo carries the radius, the text sits on a hairline.
+ * Hover: image scales 1.03 over 400ms. Nothing else moves.
+ */
 export function ListingCard({ listing, variant }: ListingCardProps) {
-  const formatPrice = (pricing: typeof listing.pricing) => {
-    if (!pricing) return null
-    if (pricing.isHidden) return null
-    if (pricing.type === 'poa') return 'Price on Application'
+  const price = formatPrice(listing.pricing)
+  const location = listing.address
+    ? [listing.address.street, listing.address.suburb].filter(Boolean).join(', ')
+    : null
+  const facts = [
+    listing.bedrooms ? `${listing.bedrooms} bed` : null,
+    listing.bathrooms ? `${listing.bathrooms} bath` : null,
+    listing.parking ? `${listing.parking} car` : null,
+    listing.size || null,
+  ].filter(Boolean) as string[]
 
-    const formatter = new Intl.NumberFormat('en-AU', {
-      style: 'currency',
-      currency: pricing.currency || 'AUD',
-      maximumFractionDigits: 0,
-    })
-
-    const amount = formatter.format(pricing.amount || 0)
-
-    switch (pricing.period) {
-      case 'week':
-        return `${amount}/week`
-      case 'month':
-        return `${amount}/month`
-      default:
-        return amount
-    }
-  }
-  if (variant === 'standard') {
-    return (
-      <Card className="relative h-96 overflow-hidden group cursor-pointer border-0 shadow-md hover:shadow-2xl transition-all duration-300">
-        <Image
-          src={
-            typeof listing.coverImage === 'object'
-              ? (listing.coverImage.url ?? '')
-              : (listing.coverImage ?? '')
-          }
-          alt={
-            typeof listing.coverImage === 'object'
-              ? (listing.coverImage.alt ?? listing.title)
-              : (listing.coverImage ?? '')
-          }
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </Card>
-    )
-  }
   return (
-    <Card className="relative h-[420px] rounded-3xl overflow-hidden group cursor-pointer border-0 shadow-md hover:shadow-2xl transition-all duration-300">
-      {/* Background Image */}
-      {typeof listing.coverImage === 'object' && (
-        <Media
-          resource={listing.coverImage}
-          alt={listing.coverImage.alt ?? listing.title}
-          size="33vw"
-          fill
-          imgClassName="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-      )}
-
-      {/* Animated Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10 opacity-90 group-hover:opacity-70 transition-opacity duration-300" />
-
-      {/* Listing Status */}
-      <div className="absolute top-4 left-4">{getListingStatusBadge(listing.listingStatus)}</div>
-      {/* Listing Type */}
-      <div className="absolute top-4 right-4">{getListingTypeBadge(listing.listingType)}</div>
-      {/* Content Container */}
-      <Card className="absolute bottom-4 left-0 right-0 p-6 flex flex-col justify-end transform transition-transform duration-300 group-hover:-translate-y-2 mx-4 rounded-xl">
-        {/* Title & Address */}
-        <div className="space-y-2 flex flex-col items-center">
-          <h3 className="text-xl font-bold text-card-foreground drop-shadow-2xl line-clamp-2">
-            {listing.title}
-          </h3>
-
-          {listing.address && (
-            <p className="text-card-foreground/90 text-sm drop-shadow-lg line-clamp-1">
-              📍{' '}
-              {`${listing.address.street ? `${listing.address.street}, ` : ''}${listing.address.suburb}`}
-            </p>
-          )}
-          <p className="text-lg font-medium text-card-foreground drop-shadow-2xl line-clamp-2">
-            {formatPrice(listing.pricing)}
-          </p>
-
-          {/* Features and Pricing */}
-          <div className="flex items-center gap-4 text-card-foreground/80 text-sm flex-wrap justify-center">
-            {listing.bedrooms && <span>🛏 {listing.bedrooms}</span>}
-            {listing.bathrooms && <span>🚿 {listing.bathrooms}</span>}
-            {listing.size && <span>📐 {listing.size}</span>}
-            {listing.parking && <span>🅿️ {listing.parking}</span>}
-          </div>
+    <article className="group flex flex-col">
+      <div
+        className={cn(
+          'relative overflow-hidden rounded bg-secondary',
+          variant === 'featured' ? 'aspect-[4/5]' : 'aspect-[4/3]',
+        )}
+      >
+        {typeof listing.coverImage === 'object' && listing.coverImage && (
+          <Media
+            resource={listing.coverImage}
+            alt={listing.coverImage.alt ?? listing.title}
+            size="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            fill
+            imgClassName="object-cover transition-transform duration-image ease-enter group-hover:scale-[1.03]"
+          />
+        )}
+        <div className="absolute left-3 top-3 flex gap-2">
+          <StatusBadge status={listing.listingStatus} />
         </div>
-      </Card>
-    </Card>
+        <Monogram className="pointer-events-none absolute bottom-3 right-3 size-10 text-white opacity-50" />
+      </div>
+
+      <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+        <div className="flex items-baseline justify-between gap-4">
+          {price && <p className="font-sans text-subheading tabular-nums">{price}</p>}
+          <TypeLabel type={listing.listingType} />
+        </div>
+        <h3 className="font-display text-display-sm line-clamp-2">{listing.title}</h3>
+        {location && <p className="text-body-sm text-muted-foreground line-clamp-1">{location}</p>}
+        {facts.length > 0 && (
+          <p className="text-body-sm tabular-nums text-muted-foreground">{facts.join('  ·  ')}</p>
+        )}
+      </div>
+    </article>
   )
 }
 
-function getListingStatusBadge(listingStatus: Listing['listingStatus']) {
-  let badgeLabel = ''
-  switch (listingStatus) {
-    case 'for-sale':
-      badgeLabel = 'For Sale'
-      break
-    case 'for-rent':
-      badgeLabel = 'For Rent'
-      break
-    case 'sold':
-      badgeLabel = 'Sold'
-      break
-    case 'leased':
-      badgeLabel = 'Leased'
-      break
-    case 'off-market':
-      badgeLabel = 'Off Market'
-      break
-    default:
-      badgeLabel = ''
-      break
-  }
-  return <Badge variant="default">{badgeLabel}</Badge>
+export function ListingCardSkeleton() {
+  return (
+    <div className="flex animate-shimmer flex-col" aria-hidden="true">
+      <div className="aspect-[4/5] rounded bg-secondary" />
+      <div className="mt-4 space-y-3 border-t border-border pt-4">
+        <div className="h-6 w-1/3 rounded-sm bg-secondary" />
+        <div className="h-8 w-4/5 rounded-sm bg-secondary" />
+        <div className="h-4 w-1/2 rounded-sm bg-secondary" />
+      </div>
+    </div>
+  )
 }
 
-function getListingTypeBadge(listingType: string | Listing['listingType']) {
-  if (typeof listingType === 'string') {
-    return <Badge variant="default">{listingType}</Badge>
-  }
-  return <Badge variant="default">{listingType.title}</Badge>
+const STATUS_LABELS: Record<NonNullable<Listing['listingStatus']>, string> = {
+  'for-sale': 'For sale',
+  'for-rent': 'For rent',
+  sold: 'Sold',
+  leased: 'Leased',
+  'off-market': 'Off market',
+}
+
+function StatusBadge({ status }: { status: Listing['listingStatus'] }) {
+  const label = status ? STATUS_LABELS[status] : null
+  if (!label) return null
+  return <Badge variant="default">{label}</Badge>
+}
+
+function TypeLabel({ type }: { type: string | Listing['listingType'] }) {
+  const label = typeof type === 'string' ? type : type?.title
+  if (!label) return null
+  return <span className="text-label uppercase text-muted-foreground">{label}</span>
 }

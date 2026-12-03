@@ -1,4 +1,5 @@
 import { ListingCard } from '@/components/ListingCard'
+import { Reveal } from '@/components/Reveal'
 import configPromise from '@payload-config'
 import { Metadata } from 'next'
 import { getPayload } from 'payload'
@@ -33,12 +34,19 @@ export default async function Page() {
   return (
     <main className="container my-16">
       <PageClient />
-      <div className="space-y-6">
-        <h1 className="text-4xl font-semibold">LISTINGS</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {listings.docs.map((listing) => {
+      <div className="space-y-12">
+        <header className="space-y-4 border-b border-border pb-8">
+          <p className="text-label uppercase text-muted-foreground">Current listings</p>
+          <h1 className="max-w-display font-display text-display-lg">Homes on the market</h1>
+        </header>
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {listings.docs.map((listing, index) => {
             if (typeof listing === 'string') return null
-            return <ListingCard listing={listing} key={listing.id} variant="featured" />
+            return (
+              <Reveal key={listing.id} index={index}>
+                <ListingCard listing={listing} variant="featured" />
+              </Reveal>
+            )
           })}
         </div>
       </div>

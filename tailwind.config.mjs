@@ -49,11 +49,55 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        reveal: 'reveal 320ms cubic-bezier(.2,0,0,1) both',
+        shimmer: 'shimmer 1.2s ease-in-out infinite',
       },
+      // 4px for cards, inputs, buttons. 2px for badges. 999px for avatars only.
       borderRadius: {
+        DEFAULT: 'var(--radius)',
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        md: 'var(--radius)',
+        sm: '2px',
+        avatar: '999px',
+      },
+      transitionDuration: {
+        micro: '120ms',
+        state: '200ms',
+        entry: '320ms',
+        image: '400ms',
+      },
+      transitionTimingFunction: {
+        enter: 'cubic-bezier(.2,0,0,1)',
+        exit: 'ease-out',
+      },
+      // Pair with font-display / font-sans. Labels also take `uppercase`.
+      fontSize: {
+        'display-xl': [
+          'clamp(2.75rem, 6vw, 4.5rem)',
+          { lineHeight: '1.056', letterSpacing: '-0.03em', fontWeight: '300' },
+        ],
+        'display-lg': [
+          'clamp(2.25rem, 4.5vw, 3.5rem)',
+          { lineHeight: '1.071', letterSpacing: '-0.02em', fontWeight: '300' },
+        ],
+        'display-md': [
+          '2.5rem',
+          { lineHeight: '2.875rem', letterSpacing: '-0.02em', fontWeight: '400' },
+        ],
+        'display-sm': [
+          '2rem',
+          { lineHeight: '2.375rem', letterSpacing: '-0.01em', fontWeight: '400' },
+        ],
+        heading: ['1.5rem', { lineHeight: '2rem', letterSpacing: '0', fontWeight: '600' }],
+        subheading: ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '0', fontWeight: '600' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.875rem', fontWeight: '400' }],
+        body: ['1rem', { lineHeight: '1.625rem', fontWeight: '400' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.375rem', fontWeight: '400' }],
+        label: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.08em', fontWeight: '600' }],
+      },
+      maxWidth: {
+        measure: '68ch',
+        display: '20ch',
       },
       colors: {
         accent: {
@@ -61,7 +105,7 @@ const config = {
           foreground: 'hsl(var(--accent-foreground))',
         },
         background: 'hsl(var(--background))',
-        border: 'hsla(var(--border))',
+        border: 'hsl(var(--border))',
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
@@ -94,11 +138,20 @@ const config = {
         warning: 'hsl(var(--warning))',
       },
       fontFamily: {
+        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
         mono: ['var(--font-geist-mono)'],
-        sans: ['var(--font-inter)'],
-        serif: ['var(--font-montserrat)'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       keyframes: {
+        reveal: {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        shimmer: {
+          '0%': { opacity: '1' },
+          '50%': { opacity: '0.5' },
+          '100%': { opacity: '1' },
+        },
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -112,33 +165,33 @@ const config = {
         DEFAULT: {
           css: [
             {
-              '--tw-prose-body': 'var(--text)',
-              '--tw-prose-headings': 'var(--text)',
+              '--tw-prose-body': 'hsl(var(--foreground))',
+              '--tw-prose-headings': 'hsl(var(--foreground))',
+              maxWidth: '68ch',
               h1: {
-                fontWeight: 'bold',
+                fontFamily: 'var(--font-fraunces), Georgia, serif',
+                fontWeight: '300',
+                letterSpacing: '-0.02em',
                 marginBottom: '0',
                 marginTop: '0',
               },
               h2: {
+                fontFamily: 'var(--font-fraunces), Georgia, serif',
+                fontWeight: '400',
+                letterSpacing: '-0.02em',
                 marginTop: '0',
                 marginBottom: '0',
               },
               h3: {
+                fontFamily: 'var(--font-fraunces), Georgia, serif',
+                fontWeight: '400',
+                letterSpacing: '-0.01em',
                 marginTop: '0',
                 marginBottom: '0',
               },
-              h4: {
-                marginTop: '0',
-                marginBottom: '0',
-              },
-              h5: {
-                marginTop: '0',
-                marginBottom: '0',
-              },
-              h6: {
-                marginTop: '0',
-                marginBottom: '0',
-              },
+              h4: { fontWeight: '600', marginTop: '0', marginBottom: '0' },
+              h5: { fontWeight: '600', marginTop: '0', marginBottom: '0' },
+              h6: { fontWeight: '600', marginTop: '0', marginBottom: '0' },
               p: {
                 marginBottom: '0',
                 marginTop: '0',
@@ -149,27 +202,18 @@ const config = {
         base: {
           css: [
             {
-              h1: {
-                fontSize: '2.5rem',
-                marginTop: '0',
-              },
-              h2: {
-                fontSize: '1.25rem',
-                fontWeight: 600,
-                marginTop: '0',
-              },
+              h1: { fontSize: '2.25rem', lineHeight: '1.07', marginTop: '0' },
+              h2: { fontSize: '2rem', lineHeight: '1.19', marginTop: '0' },
+              h3: { fontSize: '1.5rem', lineHeight: '1.33' },
             },
           ],
         },
         md: {
           css: [
             {
-              h1: {
-                fontSize: '3.5rem',
-              },
-              h2: {
-                fontSize: '1.5rem',
-              },
+              h1: { fontSize: '3.5rem', lineHeight: '1.07' },
+              h2: { fontSize: '2.5rem', lineHeight: '1.15' },
+              h3: { fontSize: '2rem', lineHeight: '1.19' },
             },
           ],
         },

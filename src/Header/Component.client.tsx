@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
+import { cn } from '@/utilities/ui'
+
 import type { Header } from '@/payload-types'
 
 import { Logo } from '@/components/Logo/Logo'
@@ -18,6 +20,14 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     setHeaderTheme(null)
@@ -31,10 +41,15 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
 
   return (
     <header
-      className="sticky top-0 left-0 right-0 z-20 border-b border-background shadow-md bg-background"
+      className={cn(
+        'sticky top-0 left-0 right-0 z-20 border-b transition-[background-color,border-color,backdrop-filter] duration-state ease-enter',
+        scrolled
+          ? 'border-border bg-background/85 backdrop-blur-md'
+          : 'border-transparent bg-background',
+      )}
       {...(theme ? { 'data-theme': theme } : {})}
     >
-      <div className="py-2 flex justify-between container">
+      <div className="py-2 flex items-center justify-between container">
         <Link href="/">
           <Logo loading="eager" priority="high" className="" />
         </Link>

@@ -4,11 +4,7 @@ import * as React from 'react'
 const Card: React.FC<
   { ref?: React.Ref<HTMLDivElement> } & React.HTMLAttributes<HTMLDivElement>
 > = ({ className, ref, ...props }) => (
-  <div
-    className={cn('rounded-lg border bg-card text-card-foreground shadow-md', className)}
-    ref={ref}
-    {...props}
-  />
+  <div className={cn('rounded bg-card text-card-foreground', className)} ref={ref} {...props} />
 )
 
 const CardHeader: React.FC<
@@ -20,17 +16,13 @@ const CardHeader: React.FC<
 const CardTitle: React.FC<
   { ref?: React.Ref<HTMLHeadingElement> } & React.HTMLAttributes<HTMLHeadingElement>
 > = ({ className, ref, ...props }) => (
-  <h3
-    className={cn('text-2xl font-semibold leading-none tracking-tight', className)}
-    ref={ref}
-    {...props}
-  />
+  <h3 className={cn('font-display text-display-sm', className)} ref={ref} {...props} />
 )
 
 const CardDescription: React.FC<
   { ref?: React.Ref<HTMLParagraphElement> } & React.HTMLAttributes<HTMLParagraphElement>
 > = ({ className, ref, ...props }) => (
-  <p className={cn('text-sm text-muted-foreground', className)} ref={ref} {...props} />
+  <p className={cn('text-body-sm text-muted-foreground', className)} ref={ref} {...props} />
 )
 
 const CardContent: React.FC<

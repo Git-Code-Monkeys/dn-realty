@@ -26,7 +26,9 @@ export const generateMeta = async (args: {
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title ? doc?.meta?.title + ' | DN Realty' : 'DN Realty'
+  const pageTitle = doc?.meta?.title
+  // openGraph titles don't go through title.template, so add the site name here.
+  const title = pageTitle ? `${pageTitle} | DN Realty` : 'DN Realty'
 
   return {
     description: doc?.meta?.description,
@@ -42,6 +44,7 @@ export const generateMeta = async (args: {
       title,
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),
-    title,
+    // Root layout's title.template appends the site name; undefined falls back to title.default.
+    title: pageTitle || undefined,
   }
 }

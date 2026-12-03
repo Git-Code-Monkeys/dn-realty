@@ -46,7 +46,7 @@ export const CarouselBlock: React.FC<
         <Carousel
           opts={{
             align: 'start',
-            loop: true,
+            loop: false,
             active: enableCarousel,
           }}
           className="w-full max-w-full"
@@ -63,11 +63,11 @@ export const CarouselBlock: React.FC<
                 )}
               >
                 <Card
-                  className={cn('h-full bg-transparent', isTestimonial && 'rounded-3xl shadow-md')}
+                  className={cn('h-full border border-border bg-transparent')}
                 >
                   <CardContent className={cn('p-6', isTestimonial && 'text-left')}>
                     {isTestimonial && (
-                      <Quote className="size-10 mb-4 rounded-full bg-primary/10 p-2 text-primary" />
+                      <Quote className="mb-4 size-10 rounded bg-primary/10 p-2 text-primary" />
                     )}
                     {item.richText && (
                       <RichText

@@ -17,7 +17,7 @@ export const TeamMember: React.FC<TeamMemberType> = (props) => {
       {image && typeof image === 'object' && (
         <Media
           resource={image}
-          imgClassName="h-full min-h-96 max-h-96 object-cover"
+          imgClassName="h-full min-h-96 max-h-96 rounded object-cover"
           // pictureClassName="w-full"
           // className="w-full"
         />
@@ -26,11 +26,11 @@ export const TeamMember: React.FC<TeamMemberType> = (props) => {
         <div className="flex justify-between items-start flex-col gap-2">
           <div className="space-y-2">
             <div className="flex gap-2 items-center">
-              <h3 className="text-2xl font-semibold">{name}</h3>
-              <span className="text-gray-500 dark:text-gray-400">|</span>
-              <p className="text-sm text-gray-600 dark:text-gray-500">{role}</p>
+              <h3 className="font-display text-display-sm">{name}</h3>
+              <span className="text-muted-foreground">|</span>
+              <p className="text-body-sm text-muted-foreground">{role}</p>
               {socialLinks && socialLinks.length > 0 && (
-                <span className="text-gray-500 dark:text-gray-400">|</span>
+                <span className="text-muted-foreground">|</span>
               )}
               <div className="flex gap-2">
                 {socialLinks?.map((link) => (
@@ -40,7 +40,7 @@ export const TeamMember: React.FC<TeamMemberType> = (props) => {
             </div>
             <div className="space-y-0.5">
               {phone && (
-                <p className="text-sm text-gray-600 dark:text-gray-500 flex gap-2 items-center">
+                <p className="text-body-sm text-muted-foreground flex gap-2 items-center">
                   <PhoneIcon className="size-5" />
                   <a href={`tel:${phone}`} className="hover:underline">
                     {phone}
@@ -48,7 +48,7 @@ export const TeamMember: React.FC<TeamMemberType> = (props) => {
                 </p>
               )}
               {email && (
-                <p className="text-sm text-gray-600 dark:text-gray-500 flex gap-2 items-center">
+                <p className="text-body-sm text-muted-foreground flex gap-2 items-center">
                   <MailIcon className="size-5" />
                   <a href={`mailto:${email}`} className="hover:underline">
                     {email}

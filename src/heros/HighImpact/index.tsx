@@ -16,7 +16,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
   // })
 
   return (
-    <div className="relative -mt-16 flex items-center justify-center text-white" data-theme="dark">
+    <div className="relative -mt-16 flex items-center justify-center text-white">
       <div className="container pt-32 pb-20 md:pt-40 md:pb-28 z-10 relative flex items-center justify-center">
         <div className="max-w-5xl md:text-center">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
@@ -24,7 +24,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
           </p>
           {richText && (
             <RichText
-              className="mb-10 [&_h1]:mx-auto [&_h1]:mb-6 [&_h1]:max-w-3xl [&_h1]:text-balance [&_h1]:text-3xl md:[&_h1]:text-[2.75rem] [&_h1]:leading-[1.2] [&_p]:mx-auto [&_p]:my-0 [&_p]:max-w-2xl [&_p]:text-pretty [&_p]:text-sm md:[&_p]:text-base [&_p]:leading-7 [&_p]:text-white/90"
+              className="prose-invert mb-10 [&_h1]:mx-auto [&_h1]:mb-6 [&_h1]:max-w-3xl [&_h1]:text-balance [&_h1]:text-3xl md:[&_h1]:text-[2.75rem] [&_h1]:leading-[1.2] [&_p]:mx-auto [&_p]:my-0 [&_p]:max-w-2xl [&_p]:text-pretty [&_p]:text-sm md:[&_p]:text-base [&_p]:leading-7 [&_p]:text-white/90"
               data={richText}
               enableGutter={false}
             />
@@ -44,8 +44,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
               })}
             </ul>
           )}
-          {/* Light tokens inside the dark hero so the search card stays readable. */}
-          <div className="mx-auto mt-10 max-w-3xl text-left" data-theme="light">
+          <div className="mx-auto mt-10 max-w-3xl text-left">
             <ListingSearch className="shadow-lg" />
           </div>
         </div>

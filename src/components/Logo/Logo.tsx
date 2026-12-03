@@ -21,7 +21,7 @@ export const Logo = (props: Props) => {
       loading={loading}
       fetchPriority={priority}
       decoding="async"
-      className={clsx('h-16 w-auto py-1 bg-transparent dark:brightness-0 dark:invert', className)}
+      className={clsx('h-16 w-auto py-1 bg-transparent', className)}
       src="/logo.png"
     />
   )

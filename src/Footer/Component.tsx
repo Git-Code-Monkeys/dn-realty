@@ -41,7 +41,11 @@ export async function Footer() {
         {/* Content */}
         {richText && (
           <div className="md:col-span-2">
-            <RichText className="mb-0" data={richText} enableGutter={false} />
+            <RichText
+              className="prose-invert mb-0 text-primary-foreground [&_*]:text-primary-foreground [&_p]:text-sm [&_p]:leading-6"
+              data={richText}
+              enableGutter={false}
+            />
           </div>
         )}
 

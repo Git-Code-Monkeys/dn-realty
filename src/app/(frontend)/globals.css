@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  [data-theme='light'] {
     /* DN brand: logo blue as primary, logo red as a rare signal colour, on warm bone. */
     --background: 40 24% 97%;
     --foreground: 24 12% 9%;

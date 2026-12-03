@@ -4,6 +4,7 @@ import React from 'react'
 import type { Page } from '@/payload-types'
 
 import { CMSLink } from '@/components/Link'
+import { ListingSearch } from '@/components/ListingSearch'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
@@ -30,6 +31,10 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
               })}
             </ul>
           )}
+          {/* Light tokens inside the dark hero so the search card stays readable. */}
+          <div className="mx-auto mt-10 max-w-3xl text-left" data-theme="light">
+            <ListingSearch className="shadow-lg" />
+          </div>
         </div>
       </div>
       <div className="min-h-[80vh] select-none">

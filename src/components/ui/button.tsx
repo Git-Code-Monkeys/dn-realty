@@ -20,6 +20,7 @@ const buttonVariants = cva(
       },
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        signal: 'bg-signal text-signal-foreground hover:bg-signal/90',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         ghost: 'hover:bg-secondary hover:text-accent-foreground',
         link: 'relative items-start justify-start text-foreground after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-state after:ease-enter hover:after:scale-x-100 focus-visible:after:scale-x-100',

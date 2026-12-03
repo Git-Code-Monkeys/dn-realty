@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
-import { Fraunces, Inter } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -16,11 +16,12 @@ import { draftMode } from 'next/headers'
 import { getServerSideURL } from '@/utilities/getURL'
 import './globals.css'
 
-// Display face. Weights 300 and 400 only; never bolder. Not preloaded (body face only).
-const frauncesFont = Fraunces({
-  weight: ['300', '400'],
+// Display face (the current dnrealty.com.au heading font). Regular only; never bolder.
+// Not preloaded (body face only).
+const playfairFont = Playfair_Display({
+  weight: ['400'],
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-playfair',
   display: 'swap',
   preload: false,
 })
@@ -39,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html
-      className={cn(GeistMono.variable, frauncesFont.variable, interFont.variable)}
+      className={cn(GeistMono.variable, playfairFont.variable, interFont.variable)}
       lang="en"
       suppressHydrationWarning
     >

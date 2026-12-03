@@ -1,4 +1,5 @@
 import { CMSLink } from '@/components/Link'
+import { Monogram } from '@/components/Monogram'
 import RichText from '@/components/RichText'
 import type { Contact, Footer } from '@/payload-types'
 import { getCachedGlobal } from '@/utilities/getGlobals'
@@ -32,7 +33,8 @@ export async function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border bg-primary text-primary-foreground">
-      <div className="container pt-12 pb-4">
+      <div className="container pt-12 pb-4 flex items-center gap-6">
+        <Monogram tone="white" className="h-16 shrink-0" />
         <h2 className="font-display text-display-sm">{title || defaults.title}</h2>
       </div>
       <div className="container pb-12 pt-8 grid gap-8 md:grid-cols-4">

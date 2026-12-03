@@ -74,20 +74,17 @@ const config = {
       fontSize: {
         'display-xl': [
           'clamp(2.75rem, 6vw, 4.5rem)',
-          { lineHeight: '1.056', letterSpacing: '-0.03em', fontWeight: '300' },
+          { lineHeight: '1.056', letterSpacing: '-0.02em', fontWeight: '400' },
         ],
         'display-lg': [
           'clamp(2.25rem, 4.5vw, 3.5rem)',
-          { lineHeight: '1.071', letterSpacing: '-0.02em', fontWeight: '300' },
+          { lineHeight: '1.071', letterSpacing: '-0.015em', fontWeight: '400' },
         ],
         'display-md': [
           '2.5rem',
-          { lineHeight: '2.875rem', letterSpacing: '-0.02em', fontWeight: '400' },
+          { lineHeight: '2.875rem', letterSpacing: '-0.01em', fontWeight: '400' },
         ],
-        'display-sm': [
-          '2rem',
-          { lineHeight: '2.375rem', letterSpacing: '-0.01em', fontWeight: '400' },
-        ],
+        'display-sm': ['2rem', { lineHeight: '2.375rem', letterSpacing: '0', fontWeight: '400' }],
         heading: ['1.5rem', { lineHeight: '2rem', letterSpacing: '0', fontWeight: '600' }],
         subheading: ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '0', fontWeight: '600' }],
         'body-lg': ['1.125rem', { lineHeight: '1.875rem', fontWeight: '400' }],
@@ -133,12 +130,16 @@ const config = {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
         },
+        signal: {
+          DEFAULT: 'hsl(var(--signal))',
+          foreground: 'hsl(var(--signal-foreground))',
+        },
         success: 'hsl(var(--success))',
         error: 'hsl(var(--error))',
         warning: 'hsl(var(--warning))',
       },
       fontFamily: {
-        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
+        display: ['var(--font-playfair)', 'Georgia', 'serif'],
         mono: ['var(--font-geist-mono)'],
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
@@ -169,21 +170,21 @@ const config = {
               '--tw-prose-headings': 'hsl(var(--foreground))',
               maxWidth: '68ch',
               h1: {
-                fontFamily: 'var(--font-fraunces), Georgia, serif',
-                fontWeight: '300',
+                fontFamily: 'var(--font-playfair), Georgia, serif',
+                fontWeight: '400',
                 letterSpacing: '-0.02em',
                 marginBottom: '0',
                 marginTop: '0',
               },
               h2: {
-                fontFamily: 'var(--font-fraunces), Georgia, serif',
+                fontFamily: 'var(--font-playfair), Georgia, serif',
                 fontWeight: '400',
                 letterSpacing: '-0.02em',
                 marginTop: '0',
                 marginBottom: '0',
               },
               h3: {
-                fontFamily: 'var(--font-fraunces), Georgia, serif',
+                fontFamily: 'var(--font-playfair), Georgia, serif',
                 fontWeight: '400',
                 letterSpacing: '-0.01em',
                 marginTop: '0',

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 export default function NotFound() {
   return (
     <main className="container flex flex-1 flex-col items-start justify-center gap-8 py-28">
-      <Monogram className="size-14 text-primary" />
+      <Monogram className="h-20" />
       <div className="space-y-4">
         <p className="text-label uppercase text-muted-foreground">Error 404</p>
         <h1 className="max-w-display font-display text-display-lg">This page has moved on.</h1>

@@ -78,7 +78,10 @@ export function ListingCard({ listing, variant }: ListingCardProps) {
         <div className="absolute left-3 top-3 flex gap-2">
           <StatusBadge status={listing.listingStatus} />
         </div>
-        <Monogram className="pointer-events-none absolute bottom-3 right-3 size-10 text-white opacity-50" />
+        <Monogram
+          tone="white"
+          className="pointer-events-none absolute bottom-3 right-3 h-12 opacity-50"
+        />
       </div>
 
       <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
@@ -120,7 +123,8 @@ const STATUS_LABELS: Record<NonNullable<Listing['listingStatus']>, string> = {
 function StatusBadge({ status }: { status: Listing['listingStatus'] }) {
   const label = status ? STATUS_LABELS[status] : null
   if (!label) return null
-  return <Badge variant="default">{label}</Badge>
+  const live = status === 'for-sale' || status === 'for-rent'
+  return <Badge variant={live ? 'signal' : 'default'}>{label}</Badge>
 }
 
 function TypeLabel({ type }: { type: string | Listing['listingType'] }) {

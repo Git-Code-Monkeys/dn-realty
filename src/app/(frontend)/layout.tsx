@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
-import { Archivo, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'
@@ -15,22 +15,21 @@ import { draftMode } from 'next/headers'
 import { getServerSideURL } from '@/utilities/getURL'
 import './globals.css'
 
+// Both fonts are stored in the repo, so builds do not depend on Google Fonts responding.
 // Display face. Matches the lettering in the logo.
-const displayFont = Archivo({
-  weight: ['600', '700'],
-  subsets: ['latin'],
+const displayFont = localFont({
+  src: '../../fonts/archivo-latin.woff2',
+  weight: '600 700',
   variable: '--font-display',
   display: 'swap',
-  preload: true,
 })
 
 // UI and body face. Two weights.
-const interFont = Inter({
-  weight: ['400', '600'],
-  subsets: ['latin'],
+const interFont = localFont({
+  src: '../../fonts/inter-latin.woff2',
+  weight: '400 600',
   variable: '--font-inter',
   display: 'swap',
-  preload: true,
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

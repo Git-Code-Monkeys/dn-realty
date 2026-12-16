@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+import { cn } from '@/utilities/ui'
 import { getClientSideURL } from '@/utilities/getURL'
 import { fields } from './fields'
 
@@ -17,6 +18,9 @@ export type FormBlockType = {
   enableIntro: boolean
   form: FormType
   introContent?: SerializedEditorState
+  className?: string
+  /** Prefills fields, keyed by field name. */
+  initialValues?: Record<string, string>
 }
 
 export const FormBlock: React.FC<
@@ -29,17 +33,16 @@ export const FormBlock: React.FC<
     form: formFromProps,
     form: { id: formID, confirmationMessage, confirmationType, redirect, submitButtonLabel } = {},
     introContent,
+    className,
+    initialValues,
   } = props
 
-  const formMethods = useForm({
-    defaultValues: formFromProps.fields,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const formMethods = useForm<any>({
+    defaultValues: initialValues ?? formFromProps.fields,
   })
-  const {
-    control,
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = formMethods
+  const { control, formState, handleSubmit, register } = formMethods
+  const { errors } = formState
 
   const [isLoading, setIsLoading] = useState(false)
   const [hasSubmitted, setHasSubmitted] = useState<boolean>()
@@ -47,7 +50,7 @@ export const FormBlock: React.FC<
   const router = useRouter()
 
   const onSubmit = useCallback(
-    (data: FormFieldBlock[]) => {
+    (data: Record<string, unknown> | FormFieldBlock[]) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
       const submitForm = async () => {
         setError(undefined)
@@ -108,13 +111,13 @@ export const FormBlock: React.FC<
         }
       }
 
-      void submitForm()
+      return submitForm()
     },
     [router, formID, redirect, confirmationType],
   )
 
   return (
-    <div className="container lg:max-w-[48rem]">
+    <div className={cn('container lg:max-w-[48rem]', className)}>
       {enableIntro && introContent && !hasSubmitted && (
         <RichText className="mb-8 lg:mb-12" data={introContent} enableGutter={false} />
       )}
@@ -151,7 +154,13 @@ export const FormBlock: React.FC<
                   })}
               </div>
 
-              <Button form={formID} type="submit" variant="default">
+              <Button
+                className="h-12 w-full text-base"
+                disabled={formState.isSubmitting}
+                form={formID}
+                type="submit"
+                variant="default"
+              >
                 {submitButtonLabel}
               </Button>
             </form>

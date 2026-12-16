@@ -1,31 +1,47 @@
-version: '3'
-
+# Runs the whole site on one VPS: website, database and HTTPS.
+# First time: copy .env.production.example to .env and fill it in, then run scripts/deploy.sh
 services:
-  payload:
-    image: node:18-alpine
-    ports:
-      - '3000:3000'
+  web:
+    image: dn-realty:latest
+    restart: unless-stopped
+    env_file: .env
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
+      - media:/app/public/media
     depends_on:
-      - mongo
-    env_file:
-      - .env
+      db:
+        condition: service_healthy
 
-  mongo:
-    image: mongo:latest
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dnrealty
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set this in .env}
+      POSTGRES_DB: dnrealty
+    # Only reachable from the server itself. The image build uses it.
     ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
+      - '127.0.0.1:5432:5432'
     volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U dnrealty']
+      interval: 5s
+      retries: 12
+
+  # Gets and renews the HTTPS certificate by itself
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${SITE_DOMAIN:?set this in .env} --to web:3000
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - caddy:/data
+    depends_on:
+      - web
 
 volumes:
-  data:
-  node_modules:
+  postgres:
+  media:
+  caddy:

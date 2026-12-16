@@ -15,6 +15,7 @@ test.describe('Frontend', () => {
 
     const heading = page.locator('h1').first()
 
-    await expect(heading).toHaveText('DN Realty')
+    await expect(heading).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Latest listings' })).toBeVisible()
   })
 })

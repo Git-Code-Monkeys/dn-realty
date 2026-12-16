@@ -15,6 +15,7 @@ export const revalidateListing: CollectionAfterChangeHook<Listing> = ({
       payload.logger.info(`Revalidating listing at path: ${path}`)
 
       revalidatePath(path)
+      revalidatePath('/')
       revalidateTag('listings-sitemap')
     }
 
@@ -25,6 +26,7 @@ export const revalidateListing: CollectionAfterChangeHook<Listing> = ({
       payload.logger.info(`Revalidating old listing at path: ${oldPath}`)
 
       revalidatePath(oldPath)
+      revalidatePath('/')
       revalidateTag('listings-sitemap')
     }
   }
@@ -36,6 +38,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Listing> = ({ doc, req:
     const path = `/listings/${doc?.slug}`
 
     revalidatePath(path)
+    revalidatePath('/')
     revalidateTag('listings-sitemap')
   }
 

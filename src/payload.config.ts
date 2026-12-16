@@ -1,5 +1,6 @@
 // storage-adapter-import-placeholder
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
@@ -25,7 +26,34 @@ import { getServerSideURL } from './utilities/getURL'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+/**
+ * With SMTP_HOST set, enquiries are emailed for real. With EMAIL_TEST_INBOX=true they go to a
+ * throwaway Ethereal inbox, whose login is printed in the terminal. Otherwise emails are only logged.
+ */
+const getEmailAdapter = () => {
+  const defaults = {
+    defaultFromAddress: process.env.SMTP_FROM || 'website@dnrealty.com.au',
+    defaultFromName: 'DN Realty website',
+  }
+  if (process.env.SMTP_HOST) {
+    const port = Number(process.env.SMTP_PORT || 587)
+    return nodemailerAdapter({
+      ...defaults,
+      skipVerify: true,
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port,
+        secure: port === 465,
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      },
+    })
+  }
+  if (process.env.EMAIL_TEST_INBOX === 'true') return nodemailerAdapter()
+  return undefined
+}
+
 export default buildConfig({
+  email: getEmailAdapter(),
   admin: {
     components: {
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.

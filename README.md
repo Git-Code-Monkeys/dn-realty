@@ -39,6 +39,7 @@ Core features:
     - [Docker](#docker)
     - [Seed](#seed)
   - [Production](#production)
+    - [Deploying to a VPS](#deploying-to-a-vps)
     - [Deploying to Payload Cloud](#deploying-to-payload-cloud)
     - [Deploying to Vercel](#deploying-to-vercel)
     - [Self-hosting](#self-hosting)
@@ -276,6 +277,19 @@ To run Payload in production, you need to build and start the Admin panel. To do
 1. Invoke the `next build` script by running `pnpm build` or `npm run build` in your project root. This creates a `.next` directory with a production-ready admin bundle.
 1. Finally run `pnpm start` or `npm run start` to run Node in production and serve Payload from the `.build` directory.
 1. When you're ready to go live, see Deployment below for more details.
+
+### Deploying to a VPS
+
+One server runs the website, the Postgres database and HTTPS (Caddy) through Docker. Use at least 4 GB of RAM, because the build runs on the server.
+
+1. Install Docker on the VPS and clone this repo.
+2. Copy `.env.production.example` to `.env` and fill it in.
+3. Point the domain's A record at the VPS.
+4. Run `scripts/deploy.sh`. It starts the database, applies migrations, builds and goes live. Run it again after every `git pull`.
+
+Uploaded images are kept in the `media` Docker volume unless `BLOB_READ_WRITE_TOKEN` is set. Back up the `media` and `postgres` volumes.
+
+After seeding a new database, run `pnpm payload run scripts/apply-client-feedback.ts` to put the content on the current layout.
 
 ### Deploying to Payload Cloud
 

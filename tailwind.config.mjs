@@ -48,7 +48,13 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        reveal: 'reveal 320ms cubic-bezier(.2,0,0,1) both',
+        reveal: 'reveal 640ms cubic-bezier(.16,1,.3,1) both',
+        'reveal-left': 'reveal-left 720ms cubic-bezier(.16,1,.3,1) both',
+        'reveal-right': 'reveal-right 720ms cubic-bezier(.16,1,.3,1) both',
+        pop: 'pop 560ms cubic-bezier(.16,1,.3,1) both',
+        'menu-in': 'menu-in 200ms cubic-bezier(.16,1,.3,1) both',
+        'hero-zoom': 'hero-zoom 14s ease-out both',
+        draw: 'draw 900ms 150ms cubic-bezier(.65,0,.35,1) both',
         shimmer: 'shimmer 1.2s ease-in-out infinite',
       },
       // 4px for cards, inputs, buttons. 2px for badges. 999px for avatars only.
@@ -73,17 +79,17 @@ const config = {
       fontSize: {
         'display-xl': [
           'clamp(2.75rem, 6vw, 4.5rem)',
-          { lineHeight: '1.056', letterSpacing: '-0.02em', fontWeight: '400' },
+          { lineHeight: '1.056', letterSpacing: '-0.02em', fontWeight: '700' },
         ],
         'display-lg': [
           'clamp(2.25rem, 4.5vw, 3.5rem)',
-          { lineHeight: '1.071', letterSpacing: '-0.015em', fontWeight: '400' },
+          { lineHeight: '1.071', letterSpacing: '-0.015em', fontWeight: '700' },
         ],
         'display-md': [
           '2.5rem',
-          { lineHeight: '2.875rem', letterSpacing: '-0.01em', fontWeight: '400' },
+          { lineHeight: '2.875rem', letterSpacing: '-0.01em', fontWeight: '700' },
         ],
-        'display-sm': ['2rem', { lineHeight: '2.375rem', letterSpacing: '0', fontWeight: '400' }],
+        'display-sm': ['2rem', { lineHeight: '2.375rem', letterSpacing: '0', fontWeight: '700' }],
         heading: ['1.5rem', { lineHeight: '2rem', letterSpacing: '0', fontWeight: '600' }],
         subheading: ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '0', fontWeight: '600' }],
         'body-lg': ['1.125rem', { lineHeight: '1.875rem', fontWeight: '400' }],
@@ -138,14 +144,38 @@ const config = {
         warning: 'hsl(var(--warning))',
       },
       fontFamily: {
-        display: ['var(--font-playfair)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)'],
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         reveal: {
-          from: { opacity: '0', transform: 'translateY(8px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'reveal-left': {
+          from: { opacity: '0', transform: 'translateX(-20px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'reveal-right': {
+          from: { opacity: '0', transform: 'translateX(20px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        pop: {
+          from: { opacity: '0', transform: 'translateY(24px) scale(0.97)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'menu-in': {
+          from: { opacity: '0', transform: 'translateY(-8px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+        'hero-zoom': {
+          from: { transform: 'scale(1.05)' },
+          to: { transform: 'scale(1)' },
+        },
+        draw: {
+          from: { strokeDashoffset: '1' },
+          to: { strokeDashoffset: '0' },
         },
         shimmer: {
           '0%': { opacity: '1' },
@@ -169,22 +199,22 @@ const config = {
               '--tw-prose-headings': 'hsl(var(--foreground))',
               maxWidth: '68ch',
               h1: {
-                fontFamily: 'var(--font-playfair), Georgia, serif',
-                fontWeight: '400',
-                letterSpacing: '-0.02em',
+                fontFamily: 'var(--font-display), system-ui, sans-serif',
+                fontWeight: '700',
+                letterSpacing: '-0.01em',
                 marginBottom: '0',
                 marginTop: '0',
               },
               h2: {
-                fontFamily: 'var(--font-playfair), Georgia, serif',
-                fontWeight: '400',
-                letterSpacing: '-0.02em',
+                fontFamily: 'var(--font-display), system-ui, sans-serif',
+                fontWeight: '700',
+                letterSpacing: '-0.01em',
                 marginTop: '0',
                 marginBottom: '0',
               },
               h3: {
-                fontFamily: 'var(--font-playfair), Georgia, serif',
-                fontWeight: '400',
+                fontFamily: 'var(--font-display), system-ui, sans-serif',
+                fontWeight: '700',
                 letterSpacing: '-0.01em',
                 marginTop: '0',
                 marginBottom: '0',
@@ -196,6 +226,8 @@ const config = {
                 marginBottom: '0',
                 marginTop: '0',
               },
+              'p + p': { marginTop: '0.75rem' },
+              ':is(h1, h2, h3) + p': { marginTop: '1rem' },
             },
           ],
         },

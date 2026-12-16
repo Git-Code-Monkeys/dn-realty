@@ -15,6 +15,10 @@ import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 
 import { ListingGroupBlock } from '@/blocks/ListingGroupBlock/config'
+import { ContactSectionBlock } from '@/blocks/ContactSection/config'
+import { GoogleReviewsBlock } from '@/blocks/GoogleReviews/config'
+import { ListingRowBlock } from '@/blocks/ListingRow/config'
+import { VideoBlock } from '@/blocks/Video/config'
 import { TeamInfoBlock } from '@/blocks/TeamInfoBlock/config'
 import {
   MetaDescriptionField,
@@ -76,6 +80,10 @@ export const Pages: CollectionConfig<'pages'> = {
                 FormBlock,
                 ListingGroupBlock,
                 TeamInfoBlock,
+                ListingRowBlock,
+                GoogleReviewsBlock,
+                VideoBlock,
+                ContactSectionBlock,
               ],
               required: true,
               admin: {

@@ -1,13 +1,15 @@
 import { Listing } from '@/payload-types'
 import { cn } from '@/utilities/ui'
+import { type ListingStatus, STATUS_LABELS } from '@/utilities/listingModes'
+import Link from 'next/link'
 import { Media } from '../Media'
-import { Monogram } from '../Monogram'
 import { Badge } from '../ui/badge'
 
 interface ListingCardProps {
   listing: Pick<
     Listing,
     | 'id'
+    | 'slug'
     | 'coverImage'
     | 'title'
     | 'address'
@@ -22,7 +24,7 @@ interface ListingCardProps {
   variant: 'standard' | 'featured'
 }
 
-const formatPrice = (pricing: ListingCardProps['listing']['pricing']) => {
+export const formatPrice = (pricing: ListingCardProps['listing']['pricing']) => {
   if (!pricing || pricing.isHidden) return null
   if (pricing.type === 'poa') return 'Price on application'
 
@@ -43,8 +45,7 @@ const formatPrice = (pricing: ListingCardProps['listing']['pricing']) => {
 }
 
 /**
- * One cue per element: the photo carries the radius, the text sits on a hairline.
- * Hover: image scales 1.03 over 400ms. Nothing else moves.
+ * The whole card links to the listing. On hover it lifts slightly and the photo zooms.
  */
 export function ListingCard({ listing, variant }: ListingCardProps) {
   const price = formatPrice(listing.pricing)
@@ -59,11 +60,11 @@ export function ListingCard({ listing, variant }: ListingCardProps) {
   ].filter(Boolean) as string[]
 
   return (
-    <article className="group flex flex-col">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded border border-border bg-card transition duration-state ease-enter focus-within:ring-2 focus-within:ring-ring hover:-translate-y-0.5 hover:shadow-md">
       <div
         className={cn(
-          'relative overflow-hidden rounded bg-secondary',
-          variant === 'featured' ? 'aspect-[4/5]' : 'aspect-[4/3]',
+          'relative overflow-hidden bg-secondary',
+          variant === 'featured' ? 'aspect-[5/4]' : 'aspect-[4/3]',
         )}
       >
         {typeof listing.coverImage === 'object' && listing.coverImage && (
@@ -78,21 +79,30 @@ export function ListingCard({ listing, variant }: ListingCardProps) {
         <div className="absolute left-3 top-3 flex gap-2">
           <StatusBadge status={listing.listingStatus} />
         </div>
-        <Monogram
-          tone="white"
-          className="pointer-events-none absolute bottom-3 right-3 h-12 opacity-50"
-        />
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+      <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-baseline justify-between gap-4">
-          {price && <p className="font-sans text-subheading tabular-nums">{price}</p>}
+          {price && <p className="font-sans text-subheading tabular-nums text-primary">{price}</p>}
           <TypeLabel type={listing.listingType} />
         </div>
-        <h3 className="font-display text-display-sm line-clamp-2">{listing.title}</h3>
+        <h3 className="font-display text-subheading line-clamp-2">
+          {listing.slug ? (
+            <Link
+              className="outline-none after:absolute after:inset-0 after:content-['']"
+              href={`/listings/${listing.slug}`}
+            >
+              {listing.title}
+            </Link>
+          ) : (
+            listing.title
+          )}
+        </h3>
         {location && <p className="text-body-sm text-muted-foreground line-clamp-1">{location}</p>}
         {facts.length > 0 && (
-          <p className="text-body-sm tabular-nums text-muted-foreground">{facts.join('  ·  ')}</p>
+          <p className="mt-auto pt-2 text-body-sm tabular-nums text-muted-foreground">
+            {facts.join('  ·  ')}
+          </p>
         )}
       </div>
     </article>
@@ -102,7 +112,7 @@ export function ListingCard({ listing, variant }: ListingCardProps) {
 export function ListingCardSkeleton() {
   return (
     <div className="flex animate-shimmer flex-col" aria-hidden="true">
-      <div className="aspect-[4/5] rounded bg-secondary" />
+      <div className="aspect-[5/4] rounded bg-secondary" />
       <div className="mt-4 space-y-3 border-t border-border pt-4">
         <div className="h-6 w-1/3 rounded-sm bg-secondary" />
         <div className="h-8 w-4/5 rounded-sm bg-secondary" />
@@ -112,19 +122,22 @@ export function ListingCardSkeleton() {
   )
 }
 
-const STATUS_LABELS: Record<NonNullable<Listing['listingStatus']>, string> = {
-  'for-sale': 'For sale',
-  'for-rent': 'For rent',
-  sold: 'Sold',
-  leased: 'Leased',
-  'off-market': 'Off market',
+const STATUS_CLASSES: Record<ListingStatus, string> = {
+  'for-sale': 'bg-white text-primary',
+  'for-rent': 'bg-white text-primary',
+  'deposit-taken': 'bg-signal text-white',
+  sold: 'bg-foreground text-white',
+  leased: 'bg-foreground text-white',
+  'off-market': 'bg-foreground text-white',
 }
 
-function StatusBadge({ status }: { status: Listing['listingStatus'] }) {
-  const label = status ? STATUS_LABELS[status] : null
-  if (!label) return null
-  const live = status === 'for-sale' || status === 'for-rent'
-  return <Badge variant={live ? 'signal' : 'default'}>{label}</Badge>
+export function StatusBadge({ status }: { status: Listing['listingStatus'] }) {
+  if (!status) return null
+  return (
+    <Badge className={cn('border-transparent shadow-sm', STATUS_CLASSES[status])} variant="outline">
+      {STATUS_LABELS[status]}
+    </Badge>
+  )
 }
 
 function TypeLabel({ type }: { type: string | Listing['listingType'] }) {

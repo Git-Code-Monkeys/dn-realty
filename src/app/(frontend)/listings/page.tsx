@@ -1,31 +1,24 @@
 import { ListingCard } from '@/components/ListingCard'
-import { ListingSearch, type SearchMode } from '@/components/ListingSearch'
+import { ListingSearch } from '@/components/ListingSearch'
 import { Reveal } from '@/components/Reveal'
+import { parseMode, whereForMode } from '@/utilities/listingModes'
 import configPromise from '@payload-config'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getPayload, type Where } from 'payload'
+import { ModeHeading } from './ModeHeading.client'
 import PageClient from './page.client'
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
-
-const MODE_STATUSES: Record<Exclude<SearchMode, 'all'>, string[]> = {
-  buy: ['for-sale'],
-  rent: ['for-rent'],
-  sold: ['sold', 'leased'],
-}
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
-  const rawMode = first(params.mode)
-  const mode: SearchMode =
-    rawMode === 'buy' || rawMode === 'rent' || rawMode === 'sold' ? rawMode : 'all'
+  const mode = parseMode(first(params.mode))
   const q = (first(params.q) ?? '').trim().slice(0, 80)
 
-  const and: Where[] = []
-  if (mode !== 'all') and.push({ listingStatus: { in: MODE_STATUSES[mode] } })
+  const and: Where[] = [whereForMode(mode)]
   if (q) {
     and.push({
       or: [
@@ -41,11 +34,13 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   const listings = await payload.find({
     collection: 'listings',
     depth: 3,
-    limit: 12,
+    limit: 48,
     overrideAccess: false,
-    where: and.length ? { and } : undefined,
+    sort: '-publishedAt',
+    where: { and },
     select: {
       title: true,
+      slug: true,
       address: true,
       bathrooms: true,
       bedrooms: true,
@@ -55,7 +50,6 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       listingType: true,
       pricing: true,
       parking: true,
-      description: true,
     },
   })
 
@@ -66,15 +60,12 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       <PageClient />
       <div className="space-y-12">
         <header className="space-y-6 border-b border-border pb-8">
-          <div className="space-y-4">
-            <p className="text-label uppercase text-muted-foreground">Current listings</p>
-            <h1 className="max-w-display font-display text-display-lg">Homes on the market</h1>
-          </div>
+          <ModeHeading mode={mode} />
           <ListingSearch
             className="max-w-3xl border border-border"
             defaultMode={mode}
             defaultQuery={q}
-            includeAll
+            hideModes
           />
           <p className="text-body-sm tabular-nums text-muted-foreground" aria-live="polite">
             {listings.totalDocs} {listings.totalDocs === 1 ? 'listing' : 'listings'}

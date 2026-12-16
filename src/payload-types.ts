@@ -210,6 +210,10 @@ export interface Page {
     | FormBlock
     | ListingGroupBlock
     | TeamInfoBlock
+    | ListingRowBlock
+    | GoogleReviewsBlock
+    | VideoBlock
+    | ContactSectionBlock
   )[];
   meta?: {
     title?: string | null;
@@ -886,7 +890,7 @@ export interface ListingGroup {
 export interface Listing {
   id: string;
   title: string;
-  listingStatus: 'for-sale' | 'for-rent' | 'sold' | 'leased' | 'off-market';
+  listingStatus: 'for-sale' | 'for-rent' | 'deposit-taken' | 'sold' | 'leased' | 'off-market';
   pricing?: {
     isHidden?: boolean | null;
     type?: ('fixed' | 'poa') | null;
@@ -929,6 +933,10 @@ export interface Listing {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Optional walkthrough video shown on the listing page.
+   */
+  youtubeUrl?: string | null;
   coverImage: string | Media;
   gallery?:
     | {
@@ -982,6 +990,61 @@ export interface TeamInfoBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'teamInfoBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ListingRowBlock".
+ */
+export interface ListingRowBlock {
+  heading: string;
+  intro?: string | null;
+  /**
+   * The newest listings that are For Sale, For Rent or Deposit Taken appear automatically.
+   */
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'listingRow';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GoogleReviewsBlock".
+ */
+export interface GoogleReviewsBlock {
+  /**
+   * Reviews come from Google automatically once GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID are set. Until then, sample cards are shown.
+   */
+  heading: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'googleReviews';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoBlock".
+ */
+export interface VideoBlock {
+  heading: string;
+  text?: string | null;
+  youtubeUrl: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'video';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactSectionBlock".
+ */
+export interface ContactSectionBlock {
+  heading: string;
+  intro?: string | null;
+  /**
+   * Phone, email, address and opening hours come from Settings > Contact automatically.
+   */
+  form: string | Form;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactSection';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1330,6 +1393,10 @@ export interface PagesSelect<T extends boolean = true> {
         formBlock?: T | FormBlockSelect<T>;
         listingGroup?: T | ListingGroupBlockSelect<T>;
         teamInfoBlock?: T | TeamInfoBlockSelect<T>;
+        listingRow?: T | ListingRowBlockSelect<T>;
+        googleReviews?: T | GoogleReviewsBlockSelect<T>;
+        video?: T | VideoBlockSelect<T>;
+        contactSection?: T | ContactSectionBlockSelect<T>;
       };
   meta?:
     | T
@@ -1485,6 +1552,48 @@ export interface ListingGroupBlockSelect<T extends boolean = true> {
  */
 export interface TeamInfoBlockSelect<T extends boolean = true> {
   members?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ListingRowBlock_select".
+ */
+export interface ListingRowBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GoogleReviewsBlock_select".
+ */
+export interface GoogleReviewsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoBlock_select".
+ */
+export interface VideoBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  youtubeUrl?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactSectionBlock_select".
+ */
+export interface ContactSectionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  intro?: T;
+  form?: T;
   id?: T;
   blockName?: T;
 }
@@ -1705,6 +1814,7 @@ export interface ListingsSelect<T extends boolean = true> {
         id?: T;
       };
   description?: T;
+  youtubeUrl?: T;
   coverImage?: T;
   gallery?:
     | T
@@ -2112,6 +2222,20 @@ export interface Contact {
     postcode?: string | null;
     country?: string | null;
   };
+  /**
+   * One line per day range, e.g. Monday to Friday, 9am to 5pm
+   */
+  openingHours?: string | null;
+  socialLinks?:
+    | {
+        url: string;
+        socialMedia: 'facebook' | 'instagram' | 'x' | 'linkedin' | 'tiktok' | 'youtube';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Also used for enquiries on listing pages.
+   */
   contactForm?: (string | null) | Form;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2181,6 +2305,14 @@ export interface ContactSelect<T extends boolean = true> {
         state?: T;
         postcode?: T;
         country?: T;
+      };
+  openingHours?: T;
+  socialLinks?:
+    | T
+    | {
+        url?: T;
+        socialMedia?: T;
+        id?: T;
       };
   contactForm?: T;
   updatedAt?: T;

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/Reveal'
 import { TeamMember } from '@/components/TeamMember'
 import type {
   TeamInfoBlock as TeamInfoBlockProps,
@@ -6,19 +7,19 @@ import type {
 import { cn } from '@/utilities/ui'
 import React from 'react'
 
-export const TeamInfoBlock: React.FC<TeamInfoBlockProps & { className?: string }> = async (
-  props,
-) => {
-  const { members, className } = props
-  console.log('🚀 ~ Component.tsx:6 ~ TeamInfoBlock ~ members:', members)
+/** One member per row. Each row pops in as it is scrolled to. */
+export const TeamInfoBlock: React.FC<TeamInfoBlockProps & { className?: string }> = ({
+  members,
+  className,
+}) => {
   if (!Array.isArray(members) || members.length === 0) return null
 
   return (
-    <div className={cn('container my-16', className)}>
-      {(members as TeamMemberType[]).map((member: TeamMemberType) => (
-        <div key={member.id} className="flex flex-col items-center justify-center">
-          <TeamMember {...member} />
-        </div>
+    <div className={cn('container flex max-w-5xl flex-col gap-12', className)}>
+      {(members as TeamMemberType[]).map((member, index) => (
+        <Reveal key={member.id} variant="pop">
+          <TeamMember {...member} reverse={index % 2 === 1} />
+        </Reveal>
       ))}
     </div>
   )

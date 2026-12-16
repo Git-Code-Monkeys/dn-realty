@@ -1,4 +1,5 @@
 import { GlobalConfig } from 'payload'
+import { revalidateContact } from './hooks/revalidateContact'
 
 export const Contact: GlobalConfig = {
   slug: 'contact',
@@ -54,10 +55,41 @@ export const Contact: GlobalConfig = {
       ],
     },
     {
+      name: 'openingHours',
+      type: 'textarea',
+      label: 'Opening hours',
+      admin: { description: 'One line per day range, e.g. Monday to Friday, 9am to 5pm' },
+    },
+    {
+      name: 'socialLinks',
+      type: 'array',
+      label: 'Social media',
+      fields: [
+        { name: 'url', type: 'text', required: true },
+        {
+          name: 'socialMedia',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'Facebook', value: 'facebook' },
+            { label: 'Instagram', value: 'instagram' },
+            { label: 'X', value: 'x' },
+            { label: 'LinkedIn', value: 'linkedin' },
+            { label: 'TikTok', value: 'tiktok' },
+            { label: 'Youtube', value: 'youtube' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'contactForm',
       type: 'relationship',
       relationTo: 'forms',
       required: false,
+      admin: { description: 'Also used for enquiries on listing pages.' },
     },
   ],
+  hooks: {
+    afterChange: [revalidateContact],
+  },
 }

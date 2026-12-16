@@ -58,6 +58,12 @@ export const plugins: Plugin[] = [
     generateURL,
   }),
   formBuilderPlugin({
+    // Always send from the site's own address. Sending as the visitor fails spam checks.
+    beforeEmail: (emails, { req }) =>
+      emails.map((email) => ({
+        ...email,
+        from: `${req.payload.email.defaultFromName} <${req.payload.email.defaultFromAddress}>`,
+      })),
     fields: {
       payment: false,
     },

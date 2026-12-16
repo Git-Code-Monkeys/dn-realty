@@ -1,3 +1,4 @@
+import { cn } from '@/utilities/ui'
 import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
@@ -8,8 +9,12 @@ import { CarouselBlock } from '@/blocks/CarouselBlock/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { ContactSectionBlock } from './ContactSection/Component'
+import { GoogleReviewsBlock } from './GoogleReviews/Component'
 import { ListingGroupBlock } from './ListingGroupBlock/Component'
+import { ListingRowBlock } from './ListingRow/Component'
 import { TeamInfoBlock } from './TeamInfoBlock/Component'
+import { VideoBlock } from './Video/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -20,6 +25,10 @@ const blockComponents = {
   mediaBlock: MediaBlock,
   listingGroup: ListingGroupBlock,
   teamInfoBlock: TeamInfoBlock,
+  listingRow: ListingRowBlock,
+  googleReviews: GoogleReviewsBlock,
+  video: VideoBlock,
+  contactSection: ContactSectionBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -40,7 +49,16 @@ export const RenderBlocks: React.FC<{
 
             if (Block) {
               return (
-                <div className="my-16" key={index}>
+                <div
+                  className={cn(
+                    blockType === 'contactSection' ? '-mt-16' : 'mt-20',
+                    // Coloured sections run straight into the footer when they come last.
+                    index === blocks.length - 1 &&
+                      (blockType === 'contactSection' || blockType === 'googleReviews') &&
+                      '-mb-24',
+                  )}
+                  key={index}
+                >
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
                   <Block {...block} disableInnerContainer />
                 </div>

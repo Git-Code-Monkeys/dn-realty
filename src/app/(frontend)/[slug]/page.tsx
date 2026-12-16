@@ -73,7 +73,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
       <div className="relative">
-        <RenderHero {...hero} />
+        <RenderHero {...hero} showSearch={slug === 'home'} />
         {/* <div className="absolute bottom-0 left-0 w-full bg-transparent translate-y-1/2 z-50">
           <Card className="container bg-white h-full p-8">
             <Search />

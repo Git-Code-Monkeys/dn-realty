@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="64" height="64" rx="8" fill="#ffffff"/>
-  <path d="M8 31 32 8l24 23v25H8Z" stroke="#f83030" stroke-width="4.5"/>
-  <path d="M32 24v22" stroke="#f83030" stroke-width="3.5"/>
-  <path d="M16 28v18h6c6 0 7-4 7-9s-1-9-7-9Z" stroke="#0048a8" stroke-width="3.2"/>
-  <path d="M38 46V28l11 18V28" stroke="#0048a8" stroke-width="3.2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 116 116" role="img" aria-label="DN Realty"><path d="M8 48 60 14 112 48" fill="none" stroke="#E5202B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 62V102H33C49 102 55 94 55 82S49 62 33 62Z" fill="none" stroke="#0048A8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 102V62L96 102V62" fill="none" stroke="#0048A8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>

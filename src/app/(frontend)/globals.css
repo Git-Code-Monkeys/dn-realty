@@ -5,41 +5,41 @@
 @layer base {
   :root,
   [data-theme='light'] {
-    /* DN brand: logo blue as primary, logo red as a rare signal colour, on warm bone. */
-    --background: 40 24% 97%;
-    --foreground: 24 12% 9%;
+    /* DN brand: logo blue and logo red on white. */
+    --background: 0 0% 100%;
+    --foreground: 216 40% 13%;
 
-    --card: 40 24% 97%;
-    --card-foreground: 24 12% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 40% 13%;
 
-    --popover: 40 24% 98%;
-    --popover-foreground: 24 12% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 40% 13%;
 
     --primary: 214 100% 33%;
-    --primary-foreground: 40 24% 97%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 14% 92%;
+    --secondary: 216 50% 96%;
     --secondary-foreground: 214 100% 28%;
 
-    --muted: 40 14% 92%;
-    --muted-foreground: 24 6% 36%;
+    --muted: 216 50% 96%;
+    --muted-foreground: 216 16% 36%;
 
-    --accent: 40 14% 92%;
+    --accent: 216 50% 96%;
     --accent-foreground: 214 100% 28%;
 
     --destructive: 0 62% 42%;
-    --destructive-foreground: 40 24% 97%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* One border colour. Warm, never blue-grey. */
-    --border: 34 12% 86%;
-    --input: 34 12% 86%;
+    /* One border colour, tinted towards the brand blue. */
+    --border: 216 30% 88%;
+    --input: 216 30% 88%;
     --ring: 214 100% 33%;
 
     /* Logo red (#F83030) is 3.9:1 against white, so the filled variant is slightly deeper. */
-    --signal: 0 84% 47%;
+    --signal: 357 79% 51%;
     --signal-foreground: 0 0% 100%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
     --success: 214 60% 88%;
     --warning: 34 89% 85%;

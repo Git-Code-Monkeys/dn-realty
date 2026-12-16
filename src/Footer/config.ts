@@ -23,6 +23,8 @@ export const Footer: GlobalConfig = {
       type: 'text',
       defaultValue: 'DN REALTY | YOUR LOCAL PROPERTY EXPERTS',
       required: false,
+      // No longer shown in the minimal footer. Kept so existing content is not lost.
+      admin: { hidden: true },
     },
     {
       name: 'companyTagline',
@@ -38,6 +40,8 @@ export const Footer: GlobalConfig = {
       name: 'richText',
       type: 'richText',
       label: 'Content',
+      // No longer shown in the minimal footer. Kept so existing content is not lost.
+      admin: { hidden: true },
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
           return [

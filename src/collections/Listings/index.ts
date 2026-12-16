@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 import { slugField } from '@/fields/slug'
+import { validateYouTubeUrl } from '@/utilities/youtube'
 import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 import {
   MetaDescriptionField,
@@ -47,6 +48,7 @@ const Listings: CollectionConfig = {
       options: [
         { label: 'For Sale', value: 'for-sale' },
         { label: 'For Rent', value: 'for-rent' },
+        { label: 'Deposit Taken', value: 'deposit-taken' },
         { label: 'Sold', value: 'sold' },
         { label: 'Leased', value: 'leased' },
 
@@ -213,6 +215,13 @@ const Listings: CollectionConfig = {
         {
           label: 'Media',
           fields: [
+            {
+              name: 'youtubeUrl',
+              type: 'text',
+              label: 'YouTube video link',
+              validate: validateYouTubeUrl,
+              admin: { description: 'Optional walkthrough video shown on the listing page.' },
+            },
             // Cover Image (main listing photo)
             {
               name: 'coverImage',

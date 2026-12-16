@@ -291,6 +291,10 @@ Uploaded images are kept in the `media` Docker volume unless `BLOB_READ_WRITE_TO
 
 After seeding a new database, run `pnpm payload run scripts/apply-client-feedback.ts` to put the content on the current layout.
 
+### Vercel preview and the shared database
+
+Local development and Vercel currently share one database, and `pnpm dev` applies schema changes to it directly. `vercel.json` therefore runs `pnpm build` without migrations, because `payload migrate` stops to ask a question on a database changed by dev mode and the build hangs. Once the deployed site has its own database, change it back to `pnpm build:prod`.
+
 ### Deploying to Payload Cloud
 
 The easiest way to deploy your project is to use [Payload Cloud](https://payloadcms.com/new/import), a one-click hosting solution to deploy production-ready instances of your Payload apps directly from your GitHub repo.
